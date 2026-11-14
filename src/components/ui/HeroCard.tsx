@@ -6,12 +6,13 @@ interface HeroCardProps {
   isIslandFocused: boolean;
 }
 
-const PHONE_QUERY = '(max-width: 759px)';
-const isPhone = () => typeof window !== 'undefined' && window.matchMedia(PHONE_QUERY).matches;
+// Phones and tablets: the card would cover most of the map, so it starts as the small "P1" tab.
+const COMPACT_QUERY = '(max-width: 1023px)';
+const isPhone = () => typeof window !== 'undefined' && window.matchMedia(COMPACT_QUERY).matches;
 
 /**
  * "PLAYER 1" card (DESIGN.md §4): photo in a pixel frame, name, headline, short bio,
- * Resume / Email buttons and links. Starts collapsed on phones so the world is visible;
+ * Resume / Email buttons and links. Starts collapsed on phones and tablets so the world is visible;
  * collapses itself while an island is open.
  */
 export const HeroCard: React.FC<HeroCardProps> = ({ isIslandFocused }) => {
@@ -88,9 +89,11 @@ export const HeroCard: React.FC<HeroCardProps> = ({ isIslandFocused }) => {
           </div>
         </div>
 
-        <p className="mt-4 text-[14px] leading-snug text-arcade-text">
-          <span className="text-arcade-cyan" aria-hidden="true">● </span>Available for high-impact roles
-        </p>
+        {profile.status && (
+          <p className="mt-4 text-[14px] leading-snug text-arcade-text">
+            <span className="text-arcade-cyan" aria-hidden="true">● </span>{profile.status}
+          </p>
+        )}
 
         {/* Phones: the bio is left out so the buttons fit above the stage bar (it's the summary in Recruiter Mode) */}
         <p className="mt-3 text-[15px] leading-[1.6] text-arcade-text max-[759px]:hidden">{profile.bio || profile.tagline}</p>

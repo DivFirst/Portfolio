@@ -40,7 +40,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isIslandFocused, onResetView, on
       right={
         <>
           <a href="/cv" className="arcade-toggle" aria-label="Recruiter Mode: my CV on one page" title="Recruiter Mode">
-            <span aria-hidden="true">📄 <span className="hidden lg:inline">Recruiter </span>CV</span>
+            <span aria-hidden="true">📄 <span className="hidden min-[1440px]:inline">Recruiter </span>CV</span>
           </a>
           {/* Projects page (wide screens; below 1280px it sits in the stage bar so this bar stays one row) */}
           {/* (wrapped: link toggles are always display:inline-flex, so the span does the hiding) */}

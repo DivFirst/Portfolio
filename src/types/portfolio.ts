@@ -32,12 +32,6 @@ export interface IslandMeta {
   coordinates: [number, number, number]; // [x, y, z] in 3D scene
   cameraTarget: [number, number, number];
   cameraPosition: [number, number, number];
-  minigame: {
-    title: string;
-    description: string;
-    genre: string;
-    difficulty: string;
-  };
 }
 
 export interface LifeMilestone {

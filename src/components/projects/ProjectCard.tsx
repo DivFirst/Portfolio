@@ -2,7 +2,7 @@ import { forwardRef, type MouseEvent } from 'react';
 import clsx from 'clsx';
 import type { ProjectItem } from '../../types/portfolio';
 import { Tag, accentClass } from '../arcade';
-import { fileIcon, fileTypeLabel, projectKind } from './projectMeta';
+import { fileIcon, fileChipLabel, projectKind } from './projectMeta';
 
 /**
  * The front of a project card: what you see in the grid. The flip overlay shows a copy of it
@@ -39,8 +39,8 @@ export function ProjectCardFront({ project, onOpen }: { project: ProjectItem; on
                   tabIndex={interactive ? undefined : -1}
                   title={f.label}
                 >
-                  <span aria-hidden="true">{fileIcon[f.type]}</span> {fileTypeLabel[f.type]}
-                  <span className="sr-only">: {f.label} (opens in a new tab)</span>
+                  <span aria-hidden="true">{fileIcon[f.type]}</span> {fileChipLabel(f)}
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
             ))}

@@ -23,7 +23,7 @@ export function ProjectsPage() {
   const cardRefs = useRef(new Map<string, HTMLElement>());
 
   useEffect(() => {
-    document.title = 'Projects · Divyanshu Garg Journey';
+    document.title = `Projects · ${portfolioData.profile.name}`;
     document.body.classList.remove('overflow-hidden', 'select-none');
     document.body.classList.add('arcade-page');
   }, []);
@@ -70,8 +70,8 @@ export function ProjectsPage() {
 
       <header className="cv-topbar cv-no-print">
         <nav className="pj-tabs" aria-label="Pages">
-          <a href="/cv" className="pj-tab">📄 CV</a>
-          <a href="/projects" className="pj-tab is-active" aria-current="page">🚀 Projects</a>
+          <a href="/cv" className="pj-tab"><span className="hidden min-[420px]:inline" aria-hidden="true">📄&nbsp;</span>CV</a>
+          <a href="/projects" className="pj-tab is-active" aria-current="page"><span className="hidden min-[420px]:inline" aria-hidden="true">🚀&nbsp;</span>Projects</a>
         </nav>
         <div className="pj-topbar-right">
           <SoundToggle />

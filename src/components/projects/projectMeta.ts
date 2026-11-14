@@ -25,6 +25,9 @@ export const fileIcon: Record<ProjectFile['type'], string> = {
   link: '🔗',
 };
 
+/** Short name for a file's chip on the card front: what it is ("Case study", "PRD"), not its format. */
+export const fileChipLabel = (f: ProjectFile) => (f.type === 'link' ? 'All files' : f.label);
+
 export const fileTypeLabel: Record<ProjectFile['type'], string> = {
   ppt: 'Slides',
   pdf: 'PDF',

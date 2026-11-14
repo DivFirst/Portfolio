@@ -9,9 +9,11 @@ export const portfolioCore: Pick<PortfolioData, 'profile' | 'islands'> = {
     name: "Divyanshu Garg",
     title: "Product Manager | B2B & Platform Strategist | AI Enablement",
     tagline: "Building scalable platform products & exploring GenAI workflows.",
-    bio: "Product Manager with an engineering foundation from IIT Ropar and strategic grounding from XLRI, specializing in scalable enterprise FinTech and AI-assisted platform systems. Adept at translating complex technical architectures into high-impact products that drive user adoption and operational efficiency.",
+    // Player 1 card. Every fact is from the resume (see `professional` in portfolioData.ts).
+    bio: "Senior Product Manager at Kotak Private, with ~3 years across wealth management and retail banking. IIT Ropar engineer, XLRI PGDM.",
     location: "Mumbai, India",
-    status: "Building scalable platform products & exploring GenAI workflows",
+    // The line beside the dot on the Player 1 card. Leave it empty ("") to hide the line.
+    status: "Open to product roles",
     avatarUrl: "/me.jpg", // local copy (public/me.jpg): 400x400, ~21 KB
     avatarWebpUrl: "/me.webp", // same photo, ~13 KB
     resumeUrl: "https://drive.google.com/file/d/1wLgaRMhMxW7Q9F7rUDj1tmsK92SkM6Pp/view?usp=sharing",
@@ -34,13 +36,7 @@ export const portfolioCore: Pick<PortfolioData, 'profile' | 'islands'> = {
       iconName: "Sparkles",
       coordinates: [0, 0, -12.5],
       cameraTarget: [0, 0.5, -12.5],
-      cameraPosition: [6.5, 7.5, -5.5],
-      minigame: {
-        title: "Memory Path Weaver",
-        description: "Guide glowing life orbs through memory milestones to unlock hidden reflections and life insights.",
-        genre: "Chill Puzzle",
-        difficulty: "Casual"
-      }
+      cameraPosition: [6.5, 7.5, -5.5]
     },
     professional: {
       id: "professional",
@@ -53,13 +49,7 @@ export const portfolioCore: Pick<PortfolioData, 'profile' | 'islands'> = {
       iconName: "Briefcase",
       coordinates: [10.8, 0, -6.25],
       cameraTarget: [10.8, 0.5, -6.25],
-      cameraPosition: [17.3, 7.5, 0.75],
-      minigame: {
-        title: "Sprint Commander",
-        description: "Squash priority bugs, brew artisanal espresso, and ship high-velocity deployments under the crunch!",
-        genre: "Fast Arcade",
-        difficulty: "Normal"
-      }
+      cameraPosition: [17.3, 7.5, 0.75]
     },
     projects: {
       id: "projects",
@@ -72,13 +62,7 @@ export const portfolioCore: Pick<PortfolioData, 'profile' | 'islands'> = {
       iconName: "Terminal",
       coordinates: [10.8, 0, 6.25],
       cameraTarget: [10.8, 0.5, 6.25],
-      cameraPosition: [17.3, 7.5, 13.25],
-      minigame: {
-        title: "Pipeline Overdrive",
-        description: "Route encrypted data packets through microservices and launch serverless rockets into production!",
-        genre: "Logic Runner",
-        difficulty: "Challenging"
-      }
+      cameraPosition: [17.3, 7.5, 13.25]
     },
     hobby: {
       id: "hobby",
@@ -91,13 +75,7 @@ export const portfolioCore: Pick<PortfolioData, 'profile' | 'islands'> = {
       iconName: "Gamepad2",
       coordinates: [0, 0, 12.5],
       cameraTarget: [0, 0.5, 12.5],
-      cameraPosition: [6.5, 7.5, 19.5],
-      minigame: {
-        title: "Polyphony Beats",
-        description: "Tap synth chords and groove with lo-fi rhythmic frequencies under neon streetlamps.",
-        genre: "Rhythm Action",
-        difficulty: "Easy / Fun"
-      }
+      cameraPosition: [6.5, 7.5, 19.5]
     },
     bookstagram: {
       id: "bookstagram",
@@ -110,13 +88,7 @@ export const portfolioCore: Pick<PortfolioData, 'profile' | 'islands'> = {
       iconName: "BookOpen",
       coordinates: [-10.8, 0, 6.25],
       cameraTarget: [-10.8, 0.5, 6.25],
-      cameraPosition: [-4.3, 7.5, 13.25],
-      minigame: {
-        title: "Tower of Alexandria",
-        description: "Stack falling hardcover books with balance and timing to build an infinitely tall literary citadel.",
-        genre: "Physics Balance",
-        difficulty: "Relaxing"
-      }
+      cameraPosition: [-4.3, 7.5, 13.25]
     },
     travel: {
       id: "travel",
@@ -129,13 +101,7 @@ export const portfolioCore: Pick<PortfolioData, 'profile' | 'islands'> = {
       iconName: "Compass",
       coordinates: [-10.8, 0, -6.25],
       cameraTarget: [-10.8, 0.5, -6.25],
-      cameraPosition: [-4.3, 7.5, 0.75],
-      minigame: {
-        title: "Skyborne Wayfarer",
-        description: "Glide a paper plane through mountain clouds, collecting golden passport stamps and dodging turbulence.",
-        genre: "Endless Flyer",
-        difficulty: "Normal"
-      }
+      cameraPosition: [-4.3, 7.5, 0.75]
     }
   }
 };

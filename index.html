@@ -3,11 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Divyanshu Garg Journey</title>
+    <title>Divyanshu Garg · Product Manager</title>
     <!-- Search + share previews. __SITE_URL__ is filled in at build time (vite.config.ts → siteMeta). -->
     <meta name="description" content="Product Manager with ~3 years in wealth management and retail banking. IIT Ropar engineer, XLRI PGDM. Read my CV or play my portfolio as an arcade game." />
     <meta name="author" content="Divyanshu Garg" />
     <meta name="theme-color" content="#0b0b1a" />
+    <meta name="color-scheme" content="dark" />
 
     <!-- Pixel-art favicon (SVG for browsers, PNGs for Google results and iPhone home screens) -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -17,8 +18,8 @@
 
     <!-- Open Graph: LinkedIn, WhatsApp, Facebook, Slack -->
     <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content="Divyanshu Garg Journey" />
-    <meta property="og:title" content="Divyanshu Garg Journey" />
+    <meta property="og:site_name" content="Divyanshu Garg" />
+    <meta property="og:title" content="Divyanshu Garg · Product Manager" />
     <meta property="og:description" content="Product Manager with ~3 years in wealth management and retail banking. IIT Ropar engineer, XLRI PGDM. Read my CV or play my portfolio as an arcade game." />
     <meta property="og:url" content="__SITE_URL__/" />
     <meta property="og:image" content="__SITE_URL__/og-image.png" />
@@ -32,7 +33,7 @@
 
     <!-- X / Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Divyanshu Garg Journey" />
+    <meta name="twitter:title" content="Divyanshu Garg · Product Manager" />
     <meta name="twitter:description" content="Product Manager with ~3 years in wealth management and retail banking. IIT Ropar engineer, XLRI PGDM. Read my CV or play my portfolio as an arcade game." />
     <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
     <meta name="twitter:image:alt" content="Divyanshu Garg: Product Manager. Arcade-style title screen with PRESS START." />
@@ -61,10 +62,25 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-[#080b12] text-slate-100 overflow-hidden select-none font-game antialiased">
+  <body class="bg-[#0b0b1a] text-slate-100 overflow-hidden select-none font-arcade antialiased">
     <div id="root"></div>
+    <!-- Shown only when JavaScript is off (and read by search engines): the short version -->
+    <noscript>
+      <div style="max-width: 640px; margin: 0 auto; padding: 48px 20px; font: 16px/1.6 ui-monospace, Consolas, monospace; color: #e8e8f5;">
+        <h1 style="font-size: 24px; margin: 0 0 8px;">Divyanshu Garg</h1>
+        <p style="margin: 0 0 16px; color: #00f0ff;">Product Manager | B2B &amp; Platform Strategist | AI Enablement</p>
+        <p style="margin: 0 0 16px;">Product Manager with ~3 years in wealth management and retail banking. IIT Ropar engineer, XLRI PGDM. Based in Mumbai, India.</p>
+        <p style="margin: 0 0 16px;">This portfolio is an interactive site and needs JavaScript. You can still reach me here:</p>
+        <p style="margin: 0;">
+          <a style="color: #00f0ff;" href="mailto:divgarg03@gmail.com">divgarg03@gmail.com</a> ·
+          <a style="color: #00f0ff;" href="https://www.linkedin.com/in/divgarg03/">LinkedIn</a> ·
+          <a style="color: #00f0ff;" href="https://github.com/DivFirst">GitHub</a> ·
+          <a style="color: #00f0ff;" href="https://drive.google.com/file/d/1wLgaRMhMxW7Q9F7rUDj1tmsK92SkM6Pp/view?usp=sharing">Resume (PDF)</a>
+        </p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

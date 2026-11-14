@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, ScrollControls, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
@@ -81,6 +81,40 @@ const RideWarmup: React.FC = () => {
 
 const DEFAULT_CAMERA_POS: [number, number, number] = [22, 26, 22];
 const DEFAULT_TARGET: [number, number, number] = [0, 0, 0];
+const DEFAULT_FOV = 38;
+
+/**
+ * Tall, narrow screens (phones, portrait tablets) only see a slice of the map from the default
+ * camera, so the MAP view adapts to the screen shape (rides keep their own cameras and lens):
+ *   pull = how much further back the map camera sits (capped so it stays inside the star shell),
+ *   fov  = a wider lens for the part the pull-back can't cover (phones).
+ * Landscape screens (aspect 1.25 and up) are unchanged: pull 1, the default lens.
+ */
+const MAP_FIT_ASPECT = 1.25;
+const MAX_MAP_PULL = 1.8;
+const MAX_MAP_WIDEN = 1.35;
+function mapViewFor(aspect: number) {
+  const need = Math.max(1, MAP_FIT_ASPECT / aspect);
+  const pull = Math.min(MAX_MAP_PULL, need);
+  const widen = Math.min(MAX_MAP_WIDEN, need / pull);
+  const half = Math.atan(Math.tan(THREE.MathUtils.degToRad(DEFAULT_FOV / 2)) * widen);
+  return { pull: Math.round(pull * 100) / 100, fov: Math.round(THREE.MathUtils.radToDeg(half) * 2) };
+}
+
+/** The map view for the current window shape (the canvas fills the window). */
+function useMapView() {
+  const read = () => mapViewFor(window.innerWidth / Math.max(1, window.innerHeight));
+  const [view, setView] = useState(read);
+  useEffect(() => {
+    const onResize = () => setView((v) => {
+      const next = read();
+      return next.pull === v.pull && next.fov === v.fov ? v : next;
+    });
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return view;
+}
 /** How far an island rises when it's selected (HexagonBase lifts by 0.6) */
 const SELECTED_LIFT = 0.6;
 
@@ -98,7 +132,10 @@ const CameraController: React.FC<{
   resetKey?: number;
   isTransitioningRef: React.MutableRefObject<boolean>;
   reducedMotion: boolean;
-}> = ({ inWorld, goal, controlsRef, resetKey, isTransitioningRef, reducedMotion }) => {
+  /** map view for this screen shape (see mapViewFor) */
+  mapPull: number;
+  mapFov: number;
+}> = ({ inWorld, goal, controlsRef, resetKey, isTransitioningRef, reducedMotion, mapPull, mapFov }) => {
   const { camera } = useThree();
   const mapPos = useRef(new THREE.Vector3(...DEFAULT_CAMERA_POS));
   const mapTarget = useRef(new THREE.Vector3(...DEFAULT_TARGET));
@@ -107,10 +144,25 @@ const CameraController: React.FC<{
     isTransitioningRef.current = true;
   }, [inWorld, resetKey, isTransitioningRef]);
 
+  // Screen shape changed (or first load): glide to the map view that fits it
+  useEffect(() => {
+    mapPos.current.set(...DEFAULT_CAMERA_POS).multiplyScalar(mapPull);
+    isTransitioningRef.current = true;
+  }, [mapPull, isTransitioningRef]);
+
   useFrame((_, delta) => {
     const controls = controlsRef.current;
     const toPos = inWorld ? goal.current.position : mapPos.current;
     const toTarget = inWorld ? goal.current.target : mapTarget.current;
+
+    // Lens: the wider map lens on phones, the default lens inside a world (rides are framed for it)
+    const cam = camera as THREE.PerspectiveCamera;
+    const toFov = inWorld ? DEFAULT_FOV : mapFov;
+    if (cam.isPerspectiveCamera && cam.fov !== toFov) {
+      const next = reducedMotion ? toFov : THREE.MathUtils.lerp(cam.fov, toFov, Math.min(1, delta * 4));
+      cam.fov = Math.abs(next - toFov) < 0.05 ? toFov : next;
+      cam.updateProjectionMatrix();
+    }
 
     if (inWorld || isTransitioningRef.current) {
       const k = reducedMotion ? 1 : Math.min(1, delta * (inWorld ? 4 : 3));
@@ -152,6 +204,7 @@ export const WorldCanvas: React.FC<WorldCanvasProps> = ({
   const reducedMotion = useReducedMotion();
   const controlsRef = useRef<OrbitControlsType | null>(null);
   const isTransitioningRef = useRef(false);
+  const mapView = useMapView();
 
   const handleControlStart = () => {
     // Instantly yield 100% control to user drag / scroll so it never fights or reverts
@@ -166,7 +219,7 @@ export const WorldCanvas: React.FC<WorldCanvasProps> = ({
         shadows
         camera={{
           position: DEFAULT_CAMERA_POS,
-          fov: 38,
+          fov: DEFAULT_FOV,
           near: 0.1,
           far: 200,
         }}
@@ -180,7 +233,8 @@ export const WorldCanvas: React.FC<WorldCanvasProps> = ({
       >
         <FirstFramesWatcher onReady={() => onLoadStage?.('ready')} />
         <color attach="background" args={[SKY_COLOR]} />
-        <fog attach="fog" args={[SKY_COLOR, 30, 85]} />
+        {/* (the fog backs away with the map camera, so a pulled-back map isn't greyed out) */}
+        <fog attach="fog" args={[SKY_COLOR, 30 * mapView.pull, 85 * mapView.pull]} />
 
         {/* Ambient & Directional Lighting */}
         <ambientLight intensity={0.65} color="#e0e7ff" />
@@ -286,6 +340,8 @@ export const WorldCanvas: React.FC<WorldCanvasProps> = ({
           resetKey={resetKey}
           isTransitioningRef={isTransitioningRef}
           reducedMotion={reducedMotion}
+          mapPull={mapView.pull}
+          mapFov={mapView.fov}
         />
 
         {/* World mode: a native scroll area over the canvas drives the ride (wheel, trackpad, touch) */}
@@ -315,7 +371,7 @@ export const WorldCanvas: React.FC<WorldCanvasProps> = ({
           // same for close-ups: World 5 reads books from about 4 units away
           minDistance={ride ? 1 : 8}
           // the zoom limit is for the visitor on the map; ride cameras (e.g. World 3's orbit shot) may go further
-          maxDistance={ride ? 400 : 55}
+          maxDistance={ride ? 400 : 55 * mapView.pull}
           minPolarAngle={Math.PI / 6} // ~30° angle
           maxPolarAngle={Math.PI / 2.15} // ~83.7° angle (above horizon)
         />

@@ -1,64 +1,74 @@
-# 3D Hexagonal Archipelago Portfolio
+# Divyanshu Garg · Portfolio
 
-An interactive, game-like personal portfolio website built with **React**, **Three.js / React Three Fiber**, **Vite**, and **Tailwind CSS**.
+My portfolio, built as a retro arcade game: a 3D map of six worlds you can fly into and scroll
+through, plus a fast one-page CV for anyone in a hurry.
 
----
+Built with **React**, **Three.js / React Three Fiber**, **Vite** and **Tailwind CSS**.
 
-## 🌟 Highlights
+## The three pages
 
-- **6 Themed 3D Hexagonal Islands**:
-  1. 🌿 **My Life**: Origins, guiding values, life milestones, and cozy cabin/memory tree diorama.
-  2. 💼 **Professional**: Career journey, tech stack, and modern office skyscraper diorama.
-  3. 🚀 **Projects**: Interactive software showcase, live demos, GitHub links, and rocket launchpad diorama.
-  4. 🎮 **Hobby**: Music, 35mm film photography, gaming, and retro arcade diorama.
-  5. 📚 **Bookstagram**: Reading goals, reviews, quotes, and reading gazebo diorama.
-  6. ✈️ **Travel**: Visited countries, travel stories, mountain campsite, and orbiting paper airplane diorama.
+| Address | What it is |
+| --- | --- |
+| `/` | The arcade game. Mode select, boot screen, then the 3D map of six worlds. |
+| `/cv` | Recruiter Mode: the whole CV on one fast, printable page. No 3D. |
+| `/projects` | Projects as flip cards, each with its case study, deck and other files. |
 
-- **Game-Like Navigation & Isometric Camera**:
-  - Top-down ~60° isometric perspective with smooth camera glide transitions.
-  - Hover elevation physics and glowing runic borders on hexagonal tiles.
-  - Central celestial beacon connecting the archipelago.
-  - Floating clouds and ambient dust motes.
+The six worlds, each a scroll-driven ride (`/#origin`, `/#career`, `/#bosses`, `/#quests`,
+`/#library`, `/#explorer`):
 
-- **Dual-Mode Experience**:
-  - **Quick View Dossier**: Polished glassmorphism drawer for recruiters and fast browsing.
-  - **Play Mini-Game**: Interactive game arena ready for custom game mechanics.
+1. **Origin Story**: growing up across six cities, school, IIT Ropar, XLRI.
+2. **Career Mode**: ICICI Bank, Centrum Broking, Kotak Private, and skills.
+3. **Boss Battles**: case competitions, engineering contests and product work.
+4. **Side Quests**: badminton, music, fantasy and sci-fi.
+5. **Lore Library**: books and reviews from The Unread Stack.
+6. **Map Explorer**: trips across India and Vietnam.
 
-- **Native Web Audio Engine**:
-  - Procedural sound synthesis (hover blips, select chimes, camera whoosh, and gentle generative lo-fi ambient background music). Zero external audio file dependencies.
+## Good to know
 
-- **Keyboard & Touch Ready**:
-  - Number keys `1` - `6` to instantly fly to any island.
-  - `Esc` key to return to world overview.
-  - Drag mouse/touch to inspect from any angle.
+- **Keyboard**: `1` to `6` open a world, `Esc` goes back to the map, arrow keys / Space scroll a ride.
+- **Slow or old devices** are offered Recruiter Mode instead of the 3D world; devices without
+  WebGL go straight to `/cv`.
+- **Reduced motion** is respected (device setting, or add `?reduce` to the address to test it).
+- **Sound** is made in the browser (Web Audio); there are no audio files.
+- Test switches: `?intro` shows the full intro again, `?lite` fakes a slow phone, `?no3d` fakes a
+  device without 3D.
 
----
+## Run it
 
-## 🚀 Quick Start
+```bash
+npm install
+```
 
-### 1. Start Development Server
 ```bash
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### 2. Build for Production
+Opens on [http://localhost:3000](http://localhost:3000).
+
 ```bash
 npm run build
 ```
 
----
+Type-checks and builds the site into `dist/`.
 
-## ✏️ Customizing Your Information
+## Deploy (Vercel)
 
-All your personal portfolio details live in a single, typed file:
-`src/data/portfolioData.ts`
+Import the repository in Vercel; the defaults work (`npm run build`, output `dist`).
+`vercel.json` sends every page address to `index.html` and lets browsers cache the hashed files in
+`/assets` for a year.
 
-Simply edit:
-- `portfolioData.profile`: Your name, avatar, bio, and social links.
-- `portfolioData.life`: Your story, philosophy, and milestones.
-- `portfolioData.professional`: Your work history, companies, and skills.
-- `portfolioData.projects`: Your project demos, repos, and metrics.
-- `portfolioData.hobby`: Your creative passions and gear.
-- `portfolioData.bookstagram`: Your favorite books, ratings, and quotes.
-- `portfolioData.travel`: Your passport stamps, visited cities, and memories.
+Share previews and `sitemap.xml` need the site's full address. On Vercel it is picked up
+automatically; anywhere else, set `SITE_URL` before building (for example
+`SITE_URL=https://example.com`).
+
+## Editing the content
+
+Everything on the site is read from two typed files, so no component needs to change:
+
+- `src/data/portfolioCore.ts`: name, headline, Player 1 card text, resume link, socials.
+- `src/data/portfolioData.ts`: life story, experience, projects, hobbies, books, travel.
+
+To show a project on `/projects`, give it `showOnProjectsPage: true` and an `order`.
+Files are Google Drive share links set to "Anyone with the link can view".
+
+Design rules live in `DESIGN.md`; the build plan is in `BUILD_GUIDE.md`.

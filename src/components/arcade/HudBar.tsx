@@ -23,8 +23,8 @@ export function HudBar({ player, level, lives = 3, coins, coinsLabel = 'coins', 
     <header className={clsx('arcade-hud', className)}>
       <div className="flex flex-wrap items-center gap-3.5">
         <span className="text-arcade-pink">1UP</span>
-        {player && <span className="hidden lg:inline">{player}</span>}
-        {level !== undefined && <span className="hidden lg:inline">LVL {level}</span>}
+        {player && <span className="hidden xl:inline">{player}</span>}
+        {level !== undefined && <span className="hidden xl:inline">LVL {level}</span>}
         <span className="tracking-[2px] text-arcade-pink" aria-label={`${lives} lives`}>{'❤'.repeat(lives)}</span>
         {coins !== undefined && (
           <span className="text-arcade-yellow" aria-label={`${coins} ${coinsLabel}`}>🪙 x {coins}</span>

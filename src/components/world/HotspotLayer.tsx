@@ -22,6 +22,26 @@ function InfoBoxBody({ hotspot }: { hotspot: RideHotspot }) {
   );
 }
 
+/**
+ * Where the ride's side panel is right now (desktop: it sits beside the scene), or null when
+ * there is none, it is hidden, or it spans the screen (phones: the panel is below the scene).
+ * Measured once per frame and shared by all the "?" blocks.
+ */
+let panelFrame = -1;
+let panelRect: DOMRect | null = null;
+function sidePanelRect(frameTime: number): DOMRect | null {
+  if (frameTime !== panelFrame) {
+    panelFrame = frameTime;
+    const el = document.querySelector<HTMLElement>('.arcade-ride-screen');
+    const shown = !!el && Number(el.style.opacity || '1') > 0.05;
+    const rect = shown ? el.getBoundingClientRect() : null;
+    panelRect = rect && rect.width < window.innerWidth * 0.6 ? rect : null;
+  }
+  return panelRect;
+}
+/** Half of a "?" block (48px) plus its ring and a small gap */
+const PIN_CLEARANCE = 44;
+
 /** One hotspot that follows its 3D anchor (or sits at a fixed screen spot). */
 function PlacedHotspot({ hotspot, accent }: { hotspot: RideHotspot; accent: Accent }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -40,19 +60,26 @@ function PlacedHotspot({ hotspot, accent }: { hotspot: RideHotspot; accent: Acce
     // which is position: fixed, stays centred on the screen.
     let raf = 0;
     let lastSide: 'right' | 'left' = 'right';
-    const tick = () => {
+    const tick = (frameTime: number) => {
       const pos = hotspotPositions.get(hotspot.id);
       if (pos) {
-        el.style.left = `${Math.round(pos.x)}px`;
+        // On narrower laptops the anchor can land under the side panel: slide the block
+        // left until it sits just clear of it, so it never covers the panel's text.
+        let x = pos.x;
+        const panel = sidePanelRect(frameTime);
+        if (panel && pos.y > panel.top - PIN_CLEARANCE && pos.y < panel.bottom + PIN_CLEARANCE) {
+          x = Math.min(x, panel.left - PIN_CLEARANCE);
+        }
+        el.style.left = `${Math.round(x)}px`;
         el.style.top = `${Math.round(pos.y)}px`;
         el.style.visibility = pos.onScreen ? 'visible' : 'hidden';
-        const side = pos.x > window.innerWidth * 0.55 ? 'left' : 'right';
+        const side = x > window.innerWidth * 0.55 ? 'left' : 'right';
         if (side !== lastSide) { lastSide = side; setPlacement(side); }
       }
       raf = requestAnimationFrame(tick);
     };
     el.style.visibility = 'hidden'; // until the first position arrives
-    tick();
+    raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [hotspot]);
 

@@ -37,22 +37,25 @@ const options = [
  */
 export function ModeSelect({ onPick, kicker = 'Divyanshu Garg · Portfolio' }: ModeSelectProps) {
   return (
-    <main className="flex min-h-screen min-h-[100dvh] flex-col items-center justify-center px-4 py-10 text-center">
+    <div className="flex min-h-screen min-h-[100dvh] flex-col items-center justify-center px-4 py-6 text-center sm:py-10">
       <p className="arcade-display mb-4 text-[10px] tracking-[0.08em] text-arcade-pink">{kicker}</p>
-      <h1 className="mb-8 max-w-[20ch] font-arcade text-[26px] font-bold leading-tight text-arcade-text sm:max-w-none md:mb-11 md:text-[34px]">
+      <h1 className="mb-6 max-w-[20ch] font-arcade text-[24px] font-bold leading-tight text-arcade-text sm:mb-8 sm:max-w-none sm:text-[26px] md:mb-11 md:text-[34px]">
         How would you like to explore?
       </h1>
-      <div className="grid w-full max-w-[760px] grid-cols-1 gap-7 sm:grid-cols-2 sm:gap-9">
+      <div className="grid w-full max-w-[760px] grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-9">
         {options.map((o) => (
           <button key={o.mode} type="button" className={clsx('arcade-mode-card', accentClass[o.accent])} onClick={() => onPick(o.mode)}>
-            <span className="text-[36px] leading-none" aria-hidden="true">{o.icon}</span>
-            <span className={clsx('text-[26px] font-bold leading-tight', o.nameClass)}>{o.name}</span>
-            <span className="text-[17px] leading-normal text-arcade-text">{o.desc}</span>
+            {/* phones: icon beside the name, so both cards fit on one screen */}
+            <span className="flex items-center gap-3 sm:flex-col sm:items-start sm:gap-2.5">
+              <span className="text-[28px] leading-none sm:text-[36px]" aria-hidden="true">{o.icon}</span>
+              <span className={clsx('text-[22px] font-bold leading-tight sm:text-[26px]', o.nameClass)}>{o.name}</span>
+            </span>
+            <span className="text-[16px] leading-normal text-arcade-text sm:text-[17px]">{o.desc}</span>
             <span className={clsx('mt-2 px-3.5 py-2.5 text-base font-bold text-arcade-bg', o.goClass)} aria-hidden="true">{o.go}</span>
           </button>
         ))}
       </div>
-      <p className="mt-9 text-[15px] text-arcade-muted">You can switch modes at any time.</p>
-    </main>
+      <p className="mt-7 text-[15px] text-arcade-muted sm:mt-9">You can switch modes at any time.</p>
+    </div>
   );
 }

@@ -68,7 +68,7 @@ export function RecruiterPage() {
 
   // This page scrolls and lets visitors select text (the game page doesn't).
   useEffect(() => {
-    document.title = 'CV (Recruiter Mode) · Divyanshu Garg Journey';
+    document.title = `CV · ${profile.name}`;
     document.body.classList.remove('overflow-hidden', 'select-none');
     document.body.classList.add('arcade-page');
   }, []);
@@ -79,8 +79,8 @@ export function RecruiterPage() {
 
       <header className="cv-topbar cv-no-print">
         <nav className="pj-tabs" aria-label="Pages">
-          <a href="/cv" className="pj-tab is-active" aria-current="page">📄 CV</a>
-          <a href="/projects?from=cv" className="pj-tab">🚀 Projects</a>
+          <a href="/cv" className="pj-tab is-active" aria-current="page"><span className="hidden min-[420px]:inline" aria-hidden="true">📄&nbsp;</span>CV</a>
+          <a href="/projects?from=cv" className="pj-tab"><span className="hidden min-[420px]:inline" aria-hidden="true">🚀&nbsp;</span>Projects</a>
         </nav>
         {!no3d && (
           <a href="/?play" className="arcade-btn arcade-btn-ghost cv-play" aria-label="Play my portfolio as an arcade game">
